@@ -40,6 +40,9 @@ export default function TelaEntrar() {
       <Pressable style={[estilos.botao, enviando && { opacity: 0.6 }]} onPress={enviar} disabled={enviando}>
         <Text style={estilos.botaoTexto}>{enviando ? 'Entrando…' : 'Entrar'}</Text>
       </Pressable>
+      <Pressable style={estilos.criar} onPress={() => router.push('/senha')}>
+        <Text style={estilos.criarTexto}>Esqueci a senha</Text>
+      </Pressable>
       <Pressable style={estilos.criar} onPress={() => router.push('/cadastro')}>
         <Text style={estilos.criarTexto}>Criar conta</Text>
       </Pressable>
@@ -55,6 +58,6 @@ const estilos = StyleSheet.create({
   erro: { color: '#a3262a', marginTop: 14 },
   botao: { backgroundColor: cores.azul, borderRadius: 10, alignItems: 'center', padding: 14, marginTop: 20 },
   botaoTexto: { color: cores.branco, fontWeight: '700', fontSize: 16 },
-  criar: { alignItems: 'center', padding: 14, marginTop: 6 },
+  criar: { alignItems: 'center', padding: 12, marginTop: 6 },
   criarTexto: { color: cores.azul, fontWeight: '600' },
 });
