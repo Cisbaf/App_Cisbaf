@@ -5,8 +5,10 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { PUBLICO } from '@/atalhos';
 import { Barra } from '@/componentes/Barra';
 import { Carrossel } from '@/componentes/Carrossel';
+import { Contato } from '@/componentes/Contato';
 import { GradeAtalhos } from '@/componentes/GradeAtalhos';
 import { ListaNoticias } from '@/componentes/ListaNoticias';
+import { Rodape } from '@/componentes/Rodape';
 import { Secao } from '@/componentes/Secao';
 import { cores } from '@/tema';
 
@@ -25,6 +27,10 @@ export default function TelaInicial() {
         <Secao titulo="Acesso rápido">
           <GradeAtalhos atalhos={PUBLICO} />
         </Secao>
+        <Secao titulo="Contato">
+          <Contato />
+        </Secao>
+        <Rodape />
       </ScrollView>
     </SafeAreaView>
   );
