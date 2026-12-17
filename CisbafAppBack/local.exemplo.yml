@@ -10,3 +10,12 @@ JWT_SECRET: ""
 # Só para criar o primeiro administrador
 ADMIN_CPF: ""
 ADMIN_SENHA: ""
+
+# Botões que só o colaborador vê, carregados na primeira subida
+app:
+  atalhos:
+    colaborador:
+      - titulo: "Nome do botão"
+        ios: "doc"
+        android: "description"
+        endereco: "https://exemplo.org/"
