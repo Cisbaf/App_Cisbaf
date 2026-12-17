@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { PUBLICO } from '@/atalhos';
 import { Barra } from '@/componentes/Barra';
+import { Carrossel } from '@/componentes/Carrossel';
 import { GradeAtalhos } from '@/componentes/GradeAtalhos';
 import { ListaNoticias } from '@/componentes/ListaNoticias';
 import { Secao } from '@/componentes/Secao';
@@ -14,6 +15,7 @@ export default function TelaInicial() {
     <SafeAreaView edges={['top']} style={estilos.area}>
       <Barra />
       <ScrollView style={estilos.rolagem}>
+        <Carrossel />
         <Secao titulo="Notícias">
           <ListaNoticias limite={4} />
           <Pressable style={({ pressed }) => [estilos.verTodas, pressed && { opacity: 0.6 }]} onPress={() => router.push('/noticias')}>
