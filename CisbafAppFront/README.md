@@ -1,56 +1,71 @@
-# Welcome to your Expo app 👋
+# App CISBAF
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplicativo para Android e iPhone do CISBAF, o Consórcio Intermunicipal de Saúde da Baixada Fluminense. Reúne o que o público procura no [site](https://cisbaf.org.br).
 
-## Get started
+## O que o app faz
 
-1. Install dependencies
+- **Banner** com os mesmos destaques da página inicial do site.
+- **Notícias**: as mais recentes na tela inicial e a lista completa, com o texto e a galeria de fotos.
+- **Processos seletivos**: vigentes e encerrados, com período de inscrição, objeto, observação e documentos.
+- **Acesso rápido** aos sistemas do CISBAF, abertos dentro do app.
+- **Contato**: endereço, horário, telefones e e-mail.
+- **Sem internet**, mostra a última versão guardada das notícias, dos processos e do banner.
 
-   ```bash
-   npm install
-   ```
+O botão **Entrar** ainda não funciona: o login não foi feito.
 
-2. Start the app
+## Tecnologias
 
-   ```bash
-   npx expo start
-   ```
+[Expo](https://expo.dev) (SDK 58) com React Native, TypeScript e Expo Router.
 
-In the output, you'll find options to open the app in a
+## Como rodar
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+É preciso ter o Node.js (22.13 ou mais novo da linha 22, ou 24.3 em diante) e, no celular, o aplicativo **Expo Go**.
 
 ```bash
-npm run reset-project
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Leia o QR code com o Expo Go, com o celular na mesma rede do computador. Se não conectar, use `npx expo start --tunnel`.
 
-### Other setup steps
+No modo de desenvolvimento, a tela inicial mostra mais uma seção, **Só para teste**, com sistemas de colaborador.
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+## Conferências
 
-## Learn more
+```bash
+npm test
+npx tsc --noEmit
+npm run lint
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+Os testes usam amostras guardadas no projeto e não dependem de internet.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Organização
 
-## Join the community
+| Pasta em `src/` | Conteúdo |
+|---|---|
+| `app/` | Telas; cada arquivo é uma rota |
+| `componentes/` | Partes das telas |
+| `ganchos/` | Ligação entre as telas e os dados |
+| `dados/` | Busca e leitura dos dados do site, cópia offline e testes |
 
-Join our community of developers creating universal apps.
+Os botões do acesso rápido ficam em `src/atalhos.ts`, e as cores, em `src/tema.ts`.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## De onde vêm os dados
+
+Tudo é lido do WordPress do CISBAF. O que for publicado no site aparece no app sem atualizar o aplicativo.
+
+| Conteúdo | Origem | Depende de |
+|---|---|---|
+| Notícias | `/wp-json/wp/v2/posts` | |
+| Galeria de fotos | página da notícia | classe `cn-gallery-img` |
+| Processos | `/wp-json/wp/v2/cps` | campos `acf` e o grupo `status_cps` |
+| Banner | `/wp-json/wp/v2/pages/96` | classe `carousel-slide` |
+
+Se o site mudar um desses nomes, a parte correspondente deixa de aparecer e precisa de ajuste no app.
+
+No navegador (`npm run web`), a galeria não aparece e alguns sites não abrem. Para conferir, use o celular.
+
+---
+
+Desenvolvido por: TI – Setor de Desenvolvimento – CISBAF
