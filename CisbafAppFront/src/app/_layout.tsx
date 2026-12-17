@@ -13,6 +13,7 @@ export default function Moldura() {
         <Stack.Screen name="noticia/[id]" options={{ title: 'Notícia' }} />
         <Stack.Screen name="processos" options={{ title: 'Processos Seletivos' }} />
         <Stack.Screen name="processo/[id]" options={{ title: 'Processo' }} />
+        <Stack.Screen name="consorcio" options={{ title: 'O Consórcio' }} />
         <Stack.Screen name="site" options={{ title: '' }} />
       </Stack>
     </>

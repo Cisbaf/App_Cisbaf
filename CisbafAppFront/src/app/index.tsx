@@ -2,7 +2,9 @@ import { router } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { PUBLICO } from '@/atalhos';
 import { Barra } from '@/componentes/Barra';
+import { GradeAtalhos } from '@/componentes/GradeAtalhos';
 import { ListaNoticias } from '@/componentes/ListaNoticias';
 import { Secao } from '@/componentes/Secao';
 import { cores } from '@/tema';
@@ -17,6 +19,9 @@ export default function TelaInicial() {
           <Pressable style={({ pressed }) => [estilos.verTodas, pressed && { opacity: 0.6 }]} onPress={() => router.push('/noticias')}>
             <Text style={estilos.verTodasTexto}>Ver todas as notícias</Text>
           </Pressable>
+        </Secao>
+        <Secao titulo="Acesso rápido">
+          <GradeAtalhos atalhos={PUBLICO} />
         </Secao>
       </ScrollView>
     </SafeAreaView>
