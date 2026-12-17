@@ -11,6 +11,7 @@ export default function Moldura() {
         <Stack.Screen name="index" options={{ headerShown: false, title: 'CISBAF' }} />
         <Stack.Screen name="noticias" options={{ title: 'Notícias' }} />
         <Stack.Screen name="noticia/[id]" options={{ title: 'Notícia' }} />
+        <Stack.Screen name="site" options={{ title: '' }} />
       </Stack>
     </>
   );
