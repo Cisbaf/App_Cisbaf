@@ -11,7 +11,7 @@ export const PUBLICO: Atalho[] = [
   { titulo: 'Observatório', icone: { ios: 'chart.bar', android: 'bar_chart', web: 'bar_chart' }, endereco: 'https://observatorio.cisbaf.org.br/public/observatorio/' },
   { titulo: 'Licitações', icone: { ios: 'hammer', android: 'gavel', web: 'gavel' }, endereco: 'https://cisbaf.org.br/licitacoes/' },
   { titulo: 'Transparência', icone: { ios: 'magnifyingglass', android: 'search', web: 'search' }, endereco: 'https://webapp1-cisbaf.cidade360.cloud/pronimtb/index.asp' },
-  { titulo: 'Combate ao Assédio', icone: { ios: 'shield', android: 'shield', web: 'shield' }, endereco: 'https://combateassedio.cisbaf.org.br/' },
+  { titulo: 'Portarias e Publicações', icone: { ios: 'newspaper', android: 'article', web: 'article' }, endereco: 'https://cisbaf.org.br/portarias-resolucoes-e-publicacoes-internas/' },
   { titulo: 'O Consórcio', icone: { ios: 'building.2', android: 'apartment', web: 'apartment' }, tela: '/consorcio' },
 ];
 
