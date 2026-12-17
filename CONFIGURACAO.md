@@ -37,6 +37,10 @@ Uma variável de ambiente com o mesmo nome vale mais que o arquivo.
 - Atrás de um proxy, configure `server.forward-headers-strategy`; senão todos dividem o mesmo limite de tentativas.
 - O limite por endereço (`app.limite.por-endereco`, 30) conta todo cadastro. No lançamento, com muita gente na mesma rede, aumente.
 
+## Endereço da API no app
+
+Em desenvolvimento o app procura a API na porta 8090 do mesmo computador que roda o Expo. Para publicar, defina `EXPO_PUBLIC_API_URL` com o endereço HTTPS da API. Esse valor vai dentro do app, então não é segredo.
+
 ## Bom saber
 
 - **Botões:** são carregados só quando a tabela `atalho` está vazia. Para mudar depois, altere a tabela.
@@ -46,7 +50,8 @@ Uma variável de ambiente com o mesmo nome vale mais que o arquivo.
 
 ## O que ainda não foi feito
 
-- Login dentro do app (a API já está pronta para isso).
+- Telas de cadastro, de senha esquecida e de exclusão de conta no app (a API já está pronta).
+- Ao sair, apagar o login feito dentro dos sites abertos no app.
 - Painel do administrador na web.
 - Avisos no celular e estatísticas de uso.
 - Publicação nas lojas.

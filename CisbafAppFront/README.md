@@ -11,7 +11,7 @@ Aplicativo para Android e iPhone do CISBAF, o Consórcio Intermunicipal de Saúd
 - **Contato**: endereço, horário, telefones e e-mail.
 - **Sem internet**, mostra a última versão guardada das notícias, dos processos e do banner.
 
-O botão **Entrar** ainda não funciona: o login não foi feito.
+O colaborador entra com CPF e senha, vê os próprios dados em **Minha conta** e ganha a área do colaborador na tela inicial. O login fica guardado no cofre do celular. Cadastro e senha esquecida ainda não têm tela no app.
 
 ## Tecnologias
 
@@ -28,7 +28,7 @@ npx expo start
 
 Leia o QR code com o Expo Go, com o celular na mesma rede do computador. Se não conectar, use `npx expo start --tunnel`.
 
-No modo de desenvolvimento, a tela inicial mostra mais uma seção, **Só para teste**, com sistemas de colaborador.
+Para o login, a [API](../CisbafAppBack/) precisa estar ligada no mesmo computador, na porta 8090, e o celular na mesma rede. Sem ela, a parte pública continua funcionando.
 
 ## Conferências
 

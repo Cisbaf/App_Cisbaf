@@ -1,15 +1,19 @@
 import { Image } from 'expo-image';
-import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
+import { router } from 'expo-router';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { useSessao } from '@/ganchos/useSessao';
 import { cores, faixa } from '@/tema';
 
 export function Barra() {
+  const { sessao } = useSessao();
+
   return (
     <View>
       <View style={estilos.barra}>
         <Image source={require('@/assets/images/logo-cisbaf.png')} style={estilos.logo} contentFit="contain" accessibilityLabel="Cisbaf" />
-        <Pressable style={estilos.entrar} onPress={() => Alert.alert('Ainda não funciona', 'O login ainda vai chegar.')}>
-          <Text style={estilos.entrarTexto}>Entrar</Text>
+        <Pressable style={estilos.entrar} onPress={() => router.push(sessao ? '/conta' : '/entrar')}>
+          <Text style={estilos.entrarTexto}>{sessao ? 'Minha conta' : 'Entrar'}</Text>
         </Pressable>
       </View>
       <View style={estilos.faixa}>

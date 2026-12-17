@@ -1,11 +1,12 @@
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 
+import { ProvedorDeSessao } from '@/ganchos/useSessao';
 import { cores } from '@/tema';
 
 export default function Moldura() {
   return (
-    <>
+    <ProvedorDeSessao>
       <StatusBar style="dark" />
       <Stack screenOptions={{ headerTintColor: cores.azul, headerTitleStyle: { fontWeight: '700' } }}>
         <Stack.Screen name="index" options={{ headerShown: false, title: 'CISBAF' }} />
@@ -14,8 +15,10 @@ export default function Moldura() {
         <Stack.Screen name="processos" options={{ title: 'Processos Seletivos' }} />
         <Stack.Screen name="processo/[id]" options={{ title: 'Processo' }} />
         <Stack.Screen name="consorcio" options={{ title: 'O Consórcio' }} />
+        <Stack.Screen name="entrar" options={{ title: 'Entrar' }} />
+        <Stack.Screen name="conta" options={{ title: 'Minha conta' }} />
         <Stack.Screen name="site" options={{ title: '' }} />
       </Stack>
-    </>
+    </ProvedorDeSessao>
   );
 }
