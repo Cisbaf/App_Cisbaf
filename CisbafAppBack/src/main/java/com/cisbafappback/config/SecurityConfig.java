@@ -27,6 +27,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/setores", "/actuator/health", "/excluir-conta.html").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/cadastro", "/api/login", "/api/senha", "/api/conta/excluir").permitAll()
                         .requestMatchers("/error").permitAll()
+                        .requestMatchers("/api/admin/**").hasRole("ADMIN")
                         .anyRequest().authenticated())
                 .exceptionHandling(e -> e.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
                 .addFilterBefore(new FiltroDoToken(tokens, colaboradores), UsernamePasswordAuthenticationFilter.class)

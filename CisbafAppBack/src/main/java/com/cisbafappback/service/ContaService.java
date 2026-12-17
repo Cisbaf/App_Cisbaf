@@ -35,7 +35,7 @@ public class ContaService {
     }
 
     // 52998224725 vira ***.982.247-**
-    private String esconder(String cpf) {
+    static String esconder(String cpf) {
         return "***." + cpf.substring(3, 6) + "." + cpf.substring(6, 9) + "-**";
     }
 }

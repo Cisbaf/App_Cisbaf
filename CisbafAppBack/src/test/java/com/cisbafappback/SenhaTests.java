@@ -16,6 +16,7 @@ import tools.jackson.databind.json.JsonMapper;
 
 import java.util.Map;
 
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -82,7 +83,7 @@ class SenhaTests {
         colaboradores.save(maria);
 
         naoConfere("52998224725", "1234");
-        assertTrue(senhaDaMariaEh("senhaantiga"));
+        assertFalse(senhaDaMariaEh("senhanova123"));
     }
 
     @Test

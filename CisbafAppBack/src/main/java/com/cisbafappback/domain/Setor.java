@@ -17,4 +17,8 @@ public class Setor {
     public Setor(String nome) {
         this.nome = nome;
     }
+
+    public void renomear(String novoNome) {
+        this.nome = novoNome;
+    }
 }

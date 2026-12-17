@@ -25,6 +25,8 @@ public class SenhaService {
         Colaborador colaborador = colaboradores.findByCpf(pedido.cpf().replaceAll("\\D", ""))
                 .filter(c -> c.getMatricula().equals(pedido.matricula().trim()))
                 .filter(c -> !c.isBanido())
+                // Admin fica de fora: saber o CPF e a matrícula dele não pode dar o controle do app
+                .filter(c -> !c.isAdmin())
                 .orElseThrow(() -> new CampoInvalidoException(HttpStatus.BAD_REQUEST, "conta",
                         "CPF ou matrícula não conferem"));
 

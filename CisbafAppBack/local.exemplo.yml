@@ -6,3 +6,7 @@ DB_PASSWORD: "senha_do_banco"
 
 # 32 caracteres ou mais. Sem ela, o login cai quando a API reinicia
 JWT_SECRET: ""
+
+# Só para criar o primeiro administrador
+ADMIN_CPF: ""
+ADMIN_SENHA: ""

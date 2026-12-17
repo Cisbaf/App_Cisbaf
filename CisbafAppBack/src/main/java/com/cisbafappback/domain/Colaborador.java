@@ -43,6 +43,9 @@ public class Colaborador {
     @Column(nullable = false)
     private int versaoToken;
 
+    @Column(nullable = false)
+    private boolean admin;
+
     public Colaborador(String nome, Setor setor, String matricula, String cpf, String senhaHash, String versaoTermos) {
         this.nome = nome;
         this.setor = setor;
@@ -57,8 +60,17 @@ public class Colaborador {
         return banidoEm != null;
     }
 
+    // Fica só o CPF e a matrícula, para a pessoa não se cadastrar de novo.
+    // Texto vazio em vez de null porque as colunas são obrigatórias no banco
     public void banir() {
         this.banidoEm = Instant.now();
+        this.nome = "";
+        this.setor = null;
+        this.senhaHash = "";
+    }
+
+    public void tornarAdmin() {
+        this.admin = true;
     }
 
     public void trocarSenha(String novaSenhaHash) {

@@ -33,7 +33,7 @@ public class LoginService {
         Colaborador colaborador = colaboradores.findByCpf(pedido.cpf().replaceAll("\\D", "")).orElse(null);
 
         // Compara mesmo sem conta, para o tempo de resposta não revelar quais CPFs existem
-        String hash = colaborador == null ? hashDeNinguem : colaborador.getSenhaHash();
+        String hash = colaborador == null || colaborador.isBanido() ? hashDeNinguem : colaborador.getSenhaHash();
         boolean senhaCerta = senhas.matches(pedido.senha(), hash);
 
         if (colaborador == null || !senhaCerta || colaborador.isBanido()) {

@@ -10,12 +10,12 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.authority.AuthorityUtils;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
-import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
@@ -47,7 +47,8 @@ public class FiltroDoToken extends OncePerRequestFilter {
     // Nas rotas protegidas, o id chega com @AuthenticationPrincipal Long id
     private void autenticar(Colaborador colaborador) {
         SecurityContext contexto = SecurityContextHolder.createEmptyContext();
-        contexto.setAuthentication(new UsernamePasswordAuthenticationToken(colaborador.getId(), null, List.of()));
+        contexto.setAuthentication(new UsernamePasswordAuthenticationToken(colaborador.getId(), null,
+                colaborador.isAdmin() ? AuthorityUtils.createAuthorityList("ROLE_ADMIN") : AuthorityUtils.NO_AUTHORITIES));
         SecurityContextHolder.setContext(contexto);
     }
 }
