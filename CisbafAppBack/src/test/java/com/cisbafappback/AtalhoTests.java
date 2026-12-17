@@ -53,6 +53,7 @@ class AtalhoTests {
         resposta.andExpect(jsonPath("$[0].titulo").value("Processos Seletivos"))
                 .andExpect(jsonPath("$[0].tela").value("processos"))
                 .andExpect(jsonPath("$[0].icone.android").value("assignment"))
+                .andExpect(jsonPath("$[8].titulo").value("Portarias e Publicações"))
                 .andExpect(jsonPath("$[9].titulo").value("O Consórcio"))
                 .andExpect(jsonPath("$[10].grupo").value("consorcio"));
     }

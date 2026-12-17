@@ -15,7 +15,7 @@ Este repositório é público. Senhas, chaves e endereços de sistemas internos 
 | Porta, usuário e senha do banco (`DB_PORT`, `DB_USER`, `DB_PASSWORD`) | `config/local.yml` | A API conectar no MySQL |
 | Chave dos tokens (`JWT_SECRET`) | `config/local.yml` | Assinar o login. Quem a tiver consegue entrar como qualquer pessoa |
 | CPF e senha do primeiro administrador (`ADMIN_CPF`, `ADMIN_SENHA`) | `config/local.yml` ou variável de ambiente | Criar o administrador na primeira subida |
-| Endereços dos botões do colaborador (Sistema SAMU 192, Troca de Plantão, Espaço do Servidor, Fale Conosco RH, Portarias e Publicações) | `config/local.yml` | Carregar esses botões no banco |
+| Endereços dos botões do colaborador (Sistema SAMU 192, Troca de Plantão, Espaço do Servidor, Fale Conosco RH, Combate ao Assédio) | `config/local.yml` | Carregar esses botões no banco |
 | Documentos de planejamento | Com a equipe de TI | |
 
 ## Como montar o arquivo no servidor

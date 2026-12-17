@@ -36,7 +36,8 @@ public class CargaDosAtalhos implements ApplicationRunner {
         site("Observatório", "chart.bar", "bar_chart", "https://observatorio.cisbaf.org.br/public/observatorio/");
         site("Licitações", "hammer", "gavel", "https://cisbaf.org.br/licitacoes/");
         site("Transparência", "magnifyingglass", "search", "https://webapp1-cisbaf.cidade360.cloud/pronimtb/index.asp");
-        site("Combate ao Assédio", "shield", "shield", "https://combateassedio.cisbaf.org.br/");
+        site("Portarias e Publicações", "newspaper", "article",
+                "https://cisbaf.org.br/portarias-resolucoes-e-publicacoes-internas/");
         tela("O Consórcio", "building.2", "apartment", "consorcio");
 
         consorcio("Quem somos", "person.2", "groups", "https://cisbaf.org.br/quem-somos/");
