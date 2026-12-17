@@ -16,6 +16,8 @@ export default function Moldura() {
         <Stack.Screen name="processo/[id]" options={{ title: 'Processo' }} />
         <Stack.Screen name="consorcio" options={{ title: 'O Consórcio' }} />
         <Stack.Screen name="entrar" options={{ title: 'Entrar' }} />
+        <Stack.Screen name="cadastro" options={{ title: 'Criar conta' }} />
+        <Stack.Screen name="termos" options={{ title: 'Termos e privacidade' }} />
         <Stack.Screen name="conta" options={{ title: 'Minha conta' }} />
         <Stack.Screen name="site" options={{ title: '' }} />
       </Stack>
