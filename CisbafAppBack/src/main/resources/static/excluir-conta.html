@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Excluir conta - App CISBAF</title>
+  <style>
+    body { margin: 0; padding: 24px 16px; background: #f7f8fa; color: #333; font-family: system-ui, sans-serif; line-height: 1.5; }
+    main { max-width: 380px; margin: 0 auto; background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 24px; }
+    h1 { margin: 0 0 8px; font-size: 1.3rem; color: #1a4a8e; }
+    label { display: block; margin-top: 16px; font-weight: 600; }
+    input[type=text], input[type=password] { box-sizing: border-box; width: 100%; margin-top: 4px; padding: 10px; font-size: 1rem; border: 1px solid #9ca3af; border-radius: 6px; }
+    .confirma { display: flex; gap: 8px; align-items: flex-start; font-weight: 400; }
+    .confirma input { margin-top: 5px; }
+    button { width: 100%; margin-top: 20px; padding: 12px; font-size: 1rem; font-weight: 600; color: #fff; background: #a3262a; border: 0; border-radius: 6px; cursor: pointer; }
+    button:disabled { opacity: .6; cursor: default; }
+    #aviso:not(:empty) { margin-top: 16px; padding: 10px 12px; border-radius: 6px; background: #eef4fd; }
+    #aviso.erro { background: #fdecec; color: #8a1c20; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Excluir minha conta</h1>
+    <p>Apaga o seu cadastro no App CISBAF: nome, setor, matrícula, CPF e senha. Não dá para desfazer.</p>
+
+    <form id="formulario">
+      <label for="cpf">CPF</label>
+      <input id="cpf" type="text" inputmode="numeric" autocomplete="username" required>
+
+      <label for="senha">Senha</label>
+      <input id="senha" type="password" autocomplete="current-password" required>
+
+      <label class="confirma">
+        <input type="checkbox" required>
+        <span>Quero apagar a minha conta para sempre</span>
+      </label>
+
+      <button type="submit">Excluir conta</button>
+    </form>
+
+    <div id="aviso" role="status"></div>
+  </main>
+
+  <script>
+    const formulario = document.getElementById('formulario');
+    const aviso = document.getElementById('aviso');
+    const botao = formulario.querySelector('button');
+
+    function avisar(texto, erro) {
+      aviso.textContent = texto;
+      aviso.className = erro ? 'erro' : '';
+    }
+
+    formulario.addEventListener('submit', async (evento) => {
+      evento.preventDefault();
+      botao.disabled = true;
+      avisar('');
+      try {
+        const resposta = await fetch('api/conta/excluir', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            cpf: document.getElementById('cpf').value,
+            senha: document.getElementById('senha').value,
+          }),
+        });
+        if (resposta.ok) {
+          formulario.hidden = true;
+          avisar('Sua conta foi excluída.');
+          return;
+        }
+        const corpo = await resposta.json().catch(() => ({}));
+        avisar(Object.values(corpo.erros ?? {}).join(' ') || 'Não foi possível excluir agora.', true);
+      } catch {
+        avisar('Sem conexão com o servidor. Tente de novo.', true);
+      }
+      botao.disabled = false;
+    });
+  </script>
+</body>
+</html>

@@ -25,6 +25,11 @@ public class LoginService {
     }
 
     public TokenResponse entrar(LoginRequest pedido) {
+        return new TokenResponse(tokens.gerar(conferir(pedido)));
+    }
+
+    /** A conta do CPF, se a senha bater e ela não estiver banida. */
+    public Colaborador conferir(LoginRequest pedido) {
         Colaborador colaborador = colaboradores.findByCpf(pedido.cpf().replaceAll("\\D", "")).orElse(null);
 
         // Compara mesmo sem conta, para o tempo de resposta não revelar quais CPFs existem
@@ -34,6 +39,6 @@ public class LoginService {
         if (colaborador == null || !senhaCerta || colaborador.isBanido()) {
             throw new CampoInvalidoException(HttpStatus.UNAUTHORIZED, "login", "CPF ou senha incorretos");
         }
-        return new TokenResponse(tokens.gerar(colaborador));
+        return colaborador;
     }
 }
