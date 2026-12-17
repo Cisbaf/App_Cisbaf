@@ -9,6 +9,8 @@ export default function Moldura() {
       <StatusBar style="dark" />
       <Stack screenOptions={{ headerTintColor: cores.azul, headerTitleStyle: { fontWeight: '700' } }}>
         <Stack.Screen name="index" options={{ headerShown: false, title: 'CISBAF' }} />
+        <Stack.Screen name="noticias" options={{ title: 'Notícias' }} />
+        <Stack.Screen name="noticia/[id]" options={{ title: 'Notícia' }} />
       </Stack>
     </>
   );
