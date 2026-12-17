@@ -37,6 +37,12 @@ public class Colaborador {
     @Column(nullable = false, length = 10)
     private String versaoTermos;
 
+    private Instant banidoEm;
+
+    // Vai dentro do token: quando muda, os tokens antigos deixam de valer
+    @Column(nullable = false)
+    private int versaoToken;
+
     public Colaborador(String nome, Setor setor, String matricula, String cpf, String senhaHash, String versaoTermos) {
         this.nome = nome;
         this.setor = setor;
@@ -45,5 +51,18 @@ public class Colaborador {
         this.senhaHash = senhaHash;
         this.termosAceitosEm = Instant.now();
         this.versaoTermos = versaoTermos;
+    }
+
+    public boolean isBanido() {
+        return banidoEm != null;
+    }
+
+    public void banir() {
+        this.banidoEm = Instant.now();
+    }
+
+    public void trocarSenha(String novaSenhaHash) {
+        this.senhaHash = novaSenhaHash;
+        this.versaoToken++;
     }
 }
