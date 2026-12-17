@@ -25,3 +25,7 @@ export function conferirNovaSenha(f: NovaSenha) {
 export function trocarSenha({ repeticao, ...dados }: NovaSenha) {
   return pedir<void>('/api/senha', { metodo: 'POST', corpo: dados });
 }
+
+export function excluirConta(token: string) {
+  return pedir<void>('/api/conta', { metodo: 'DELETE', token });
+}

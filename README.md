@@ -11,7 +11,7 @@ O público vê notícias, processos seletivos, banner e acesso rápido. O colabo
 | [`CisbafAppFront/`](CisbafAppFront/) | O aplicativo | TypeScript, React Native, Expo SDK 58, expo-router, Jest |
 | [`CisbafAppBack/`](CisbafAppBack/) | A API | Java 21, Spring Boot 4, Spring Security, JPA, MySQL, JWT |
 
-O app já lê as notícias, os processos e o banner do site do CISBAF e guarda uma cópia para funcionar sem internet. O colaborador já entra pelo app, vê os próprios dados e os atalhos dele; cria a conta e troca a senha esquecida por lá; a exclusão da conta ainda não tem tela.
+O app já lê as notícias, os processos e o banner do site do CISBAF e guarda uma cópia para funcionar sem internet. O colaborador já entra pelo app, vê os próprios dados e os atalhos dele; cria a conta, troca a senha esquecida e exclui a conta por lá.
 
 ## API
 

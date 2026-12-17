@@ -50,7 +50,6 @@ Em desenvolvimento o app procura a API na porta 8090 do mesmo computador que rod
 
 ## O que ainda não foi feito
 
-- Tela de exclusão de conta no app (a API já está pronta).
 - Texto definitivo dos termos e da política de privacidade (o do app é provisório).
 - Ao sair, apagar o login feito dentro dos sites abertos no app.
 - Painel do administrador na web.

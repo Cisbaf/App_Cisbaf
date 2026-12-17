@@ -11,7 +11,7 @@ Aplicativo para Android e iPhone do CISBAF, o Consórcio Intermunicipal de Saúd
 - **Contato**: endereço, horário, telefones e e-mail.
 - **Sem internet**, mostra a última versão guardada das notícias, dos processos e do banner.
 
-O colaborador entra com CPF e senha, vê os próprios dados em **Minha conta** e ganha a área do colaborador na tela inicial. O login fica guardado no cofre do celular. A conta é criada no próprio app, com aceite dos termos (texto ainda provisório). Também dá para criar uma senha nova com CPF e matrícula. A exclusão da conta ainda não tem tela.
+O colaborador entra com CPF e senha, vê os próprios dados em **Minha conta** e ganha a área do colaborador na tela inicial. O login fica guardado no cofre do celular. A conta é criada no próprio app, com aceite dos termos (texto ainda provisório). Também dá para criar uma senha nova com CPF e matrícula e excluir a conta em **Minha conta**.
 
 ## Tecnologias
 
