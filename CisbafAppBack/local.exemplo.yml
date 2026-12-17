@@ -1,0 +1,5 @@
+# Copie para config/local.yml e preencha. Essa pasta fica fora do Git.
+# No servidor, o arquivo vai na pasta de onde a API é iniciada.
+DB_PORT: "3306"
+DB_USER: "usuario_do_banco"
+DB_PASSWORD: "senha_do_banco"
