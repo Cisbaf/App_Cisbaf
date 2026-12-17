@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import { useState } from 'react';
 import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 
@@ -36,7 +37,11 @@ export default function TelaProcessos() {
       contentContainerStyle={{ padding: 14 }}
       data={lista}
       keyExtractor={(processo) => String(processo.id)}
-      renderItem={({ item }) => <CartaoProcesso processo={item} />}
+      renderItem={({ item }) => (
+        <Pressable style={({ pressed }) => pressed && { opacity: 0.6 }} onPress={() => router.push({ pathname: '/processo/[id]', params: { id: String(item.id) } })}>
+          <CartaoProcesso processo={item} />
+        </Pressable>
+      )}
       ListHeaderComponent={
         <View>
           {estado.salvo && <AvisoSalvo tentarDeNovo={tentarDeNovo} />}
