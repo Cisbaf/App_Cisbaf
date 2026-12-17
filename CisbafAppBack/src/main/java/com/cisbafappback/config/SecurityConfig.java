@@ -25,7 +25,7 @@ public class SecurityConfig {
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(rotas -> rotas
                         .requestMatchers(HttpMethod.GET, "/api/setores", "/actuator/health").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/api/cadastro", "/api/login").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/cadastro", "/api/login", "/api/senha").permitAll()
                         .requestMatchers("/error").permitAll()
                         .anyRequest().authenticated())
                 .exceptionHandling(e -> e.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))

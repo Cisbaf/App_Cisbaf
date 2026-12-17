@@ -13,7 +13,6 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.nio.charset.StandardCharsets;
 import java.util.List;
 
 @Service
@@ -41,10 +40,7 @@ public class CadastroService {
         if (cpf.matches("(\\d)\\1{10}")) {
             throw new CampoInvalidoException(HttpStatus.BAD_REQUEST, "cpf", "CPF inválido");
         }
-        // O BCrypt só lê 72 bytes, e letra acentuada ocupa 2
-        if (pedido.senha().getBytes(StandardCharsets.UTF_8).length > 72) {
-            throw new CampoInvalidoException(HttpStatus.BAD_REQUEST, "senha", "Senha muito longa");
-        }
+        RegraDaSenha.conferirTamanho(pedido.senha());
 
         Setor setor = setores.findById(pedido.setorId())
                 .orElseThrow(() -> new CampoInvalidoException(HttpStatus.BAD_REQUEST, "setorId", "Setor não encontrado"));
