@@ -40,4 +40,21 @@ public class Atalho {
 
     @Column(nullable = false)
     private int ordem;
+
+    /** Para preencher com mudar(). */
+    public static Atalho vazio() {
+        return new Atalho();
+    }
+
+    public void mudar(String titulo, String iconeIos, String iconeAndroid, String tela, String endereco,
+                      String grupo, boolean somenteColaborador, int ordem) {
+        this.titulo = titulo;
+        this.iconeIos = iconeIos;
+        this.iconeAndroid = iconeAndroid;
+        this.tela = tela;
+        this.endereco = endereco;
+        this.grupo = grupo;
+        this.somenteColaborador = somenteColaborador;
+        this.ordem = ordem;
+    }
 }
