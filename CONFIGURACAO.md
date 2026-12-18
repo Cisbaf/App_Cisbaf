@@ -43,7 +43,9 @@ Em desenvolvimento o app procura a API na porta 8090 do mesmo computador que rod
 
 ## Bom saber
 
-- **Botões:** são carregados só quando a tabela `atalho` está vazia. Para mudar depois, altere a tabela.
+- **Sair:** no Android, apaga os cookies de todos os sites e o que os botões do colaborador guardaram no app. No iPhone o app não consegue apagar depois, então os sites abertos nele não guardam o login. Mudar isso no iPhone pede uma biblioteca nativa e sair do Expo Go.
+- **Botões:** são carregados só quando a tabela `atalho` está vazia. Para mudar depois, use o [painel](painel/).
+- **Matrículas:** toda segunda, às 3h, a API lê nas bases do RH (SQL Server) as matrículas sem rescisão e troca a cópia guardada em `matricula_ativa`. O cadastro confere só nessa cópia. Para ligar, preencha `app.rh.url` (sem `databaseName`), `app.rh.usuario`, `app.rh.senha` e `app.rh.bases` (as bases com a tabela `FUNCIONARIO`, separadas por vírgula, somadas na leitura) no `local.yml` (modelo em `local.exemplo.yml`); sem a url, ou com a cópia vazia, o cadastro não confere. Se a leitura falhar ou vier vazia, a cópia antiga continua valendo. O administrador pode forçar a leitura com `POST /api/admin/matriculas/sincronizar`.
 - **Tabelas:** quem cria é o Hibernate (`ddl-auto=update`). Ele não renomeia nem apaga coluna; isso se faz à mão no banco.
 - **Limite de tentativas:** fica na memória. Zera quando a API reinicia e não é dividido entre duas cópias.
 - **Senha esquecida do administrador:** ele não troca por CPF e matrícula. Apague a linha dele no banco e reinicie com `ADMIN_CPF` e `ADMIN_SENHA`.
@@ -51,8 +53,6 @@ Em desenvolvimento o app procura a API na porta 8090 do mesmo computador que rod
 ## O que ainda não foi feito
 
 - Texto definitivo dos termos e da política de privacidade (o do app é provisório).
-- Ao sair, apagar o login feito dentro dos sites abertos no app.
-- Painel do administrador na web.
 - Avisos no celular e estatísticas de uso.
 - Publicação nas lojas.
 - Conferir no celular: documentos em PDF, sites abertos dentro do app, banner, telefone, e-mail e mapa.

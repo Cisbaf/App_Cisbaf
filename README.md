@@ -10,6 +10,7 @@ O público vê notícias, processos seletivos, banner e acesso rápido. O colabo
 |---|---|---|
 | [`CisbafAppFront/`](CisbafAppFront/) | O aplicativo | TypeScript, React Native, Expo SDK 58, expo-router, Jest |
 | [`CisbafAppBack/`](CisbafAppBack/) | A API | Java 21, Spring Boot 4, Spring Security, JPA, MySQL, JWT |
+| [`painel/`](painel/) | O painel do administrador | TypeScript, React, Vite |
 
 O app já lê as notícias, os processos e o banner do site do CISBAF e guarda uma cópia para funcionar sem internet. O colaborador já entra pelo app, vê os próprios dados e os atalhos dele; cria a conta, troca a senha esquecida e exclui a conta por lá.
 
@@ -29,6 +30,7 @@ O app já lê as notícias, os processos e o banner do site do CISBAF e guarda u
 | `POST /api/admin/colaboradores/{id}/banir` | administrador | Bloqueia um cadastro |
 | `POST /api/admin/setores` | administrador | Cria um setor |
 | `PUT /api/admin/setores/{id}` | administrador | Renomeia um setor |
+| `POST /api/admin/matriculas/sincronizar` | administrador | Atualiza agora a cópia das matrículas ativas do RH |
 
 Cuidados com os dados: senha cifrada com BCrypt, CPF nunca devolvido inteiro, limite de tentativas, conta banida ou excluída perde o acesso na hora, e do banido fica só o necessário para impedir novo cadastro.
 
