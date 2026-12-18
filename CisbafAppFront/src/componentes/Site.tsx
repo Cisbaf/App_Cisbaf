@@ -28,6 +28,8 @@ export function Site({ endereco }: { endereco: string }) {
       onNavigationStateChange={(navegacao) => setPodeVoltar(navegacao.canGoBack)}
       // Sem isto, no Android um link "abrir em nova aba" sai do app.
       setSupportMultipleWindows={false}
+      downloadingMessage="Baixando… o arquivo vai para a pasta Downloads."
+      lackPermissionToDownloadMessage="Sem permissão para salvar o arquivo."
       startInLoadingState
       renderLoading={() => <ActivityIndicator color={cores.azul} style={estilos.cobre} />}
       renderError={(_, codigo, descricao) => (
