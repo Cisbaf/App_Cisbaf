@@ -1,0 +1,51 @@
+:root {
+  --azul: #1a4a8e;
+  --linha: #e5e7eb;
+  --perigo: #a3262a;
+  font-family: system-ui, sans-serif;
+  color: #333;
+  background: #f7f8fa;
+}
+body { margin: 0; }
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 20px;
+  background: #fff;
+  border-bottom: 3px solid var(--azul);
+}
+header strong { color: var(--azul); }
+nav { display: flex; gap: 4px; flex: 1; }
+main { max-width: 960px; margin: 0 auto; padding: 20px; overflow-x: auto; }
+h1, h2 { color: var(--azul); }
+button {
+  font: inherit;
+  padding: 7px 12px;
+  border: 1px solid var(--azul);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--azul);
+  cursor: pointer;
+}
+button.principal, button.ativa { background: var(--azul); color: #fff; }
+button.perigo { border-color: var(--perigo); color: var(--perigo); }
+button:disabled { opacity: 0.5; cursor: default; }
+input, select {
+  font: inherit;
+  padding: 8px 10px;
+  border: 1px solid var(--linha);
+  border-radius: 8px;
+  background: #fff;
+}
+label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; font-size: 14px; }
+table { width: 100%; border-collapse: collapse; background: #fff; margin-top: 16px; }
+th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--linha); vertical-align: middle; }
+td.endereco { word-break: break-all; font-size: 13px; }
+td.acoes { white-space: nowrap; }
+td.acoes button + button { margin-left: 8px; }
+.linha { display: flex; gap: 8px; flex-wrap: wrap; }
+.cartao { display: grid; gap: 12px; background: #fff; border: 1px solid var(--linha); border-radius: 10px; padding: 16px; max-width: 480px; }
+.entrar { display: grid; gap: 12px; max-width: 320px; margin: 10vh auto; padding: 24px; background: #fff; border: 1px solid var(--linha); border-radius: 12px; }
+.erro { color: var(--perigo); }
