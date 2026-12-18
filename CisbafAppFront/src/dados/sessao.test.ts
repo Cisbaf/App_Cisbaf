@@ -85,15 +85,16 @@ test('token recusado pela API faz sair', async () => {
   expect(await AsyncStorage.getItem('conta')).toBeNull();
 });
 
-test('sair apaga o token, a conta e os botões do colaborador', async () => {
+test('sair apaga o que é da conta e anota os sites a limpar', async () => {
   apiNormal();
   await abrirSessao('52998224725', 'segredo123');
-  await AsyncStorage.setItem('atalhos-colaborador', '[]');
+  await AsyncStorage.setItem('atalhos-colaborador', '[{"endereco":"https://interno.exemplo.org/painel"}]');
 
   await encerrarSessao();
 
   expect(await lerToken()).toBeNull();
-  expect(await AsyncStorage.getAllKeys()).toEqual([]);
+  expect(await AsyncStorage.getAllKeys()).toEqual(['sites-a-limpar']);
+  expect(await AsyncStorage.getItem('sites-a-limpar')).toBe('["https://interno.exemplo.org"]');
 });
 
 test('o endereço da API vem do computador do Expo, ou do que for fixado', () => {

@@ -1,10 +1,11 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { ErroDaApi } from './api';
-import { CHAVE_COLABORADOR } from './atalhosDaApi';
+import { CHAVE_COLABORADOR, type AtalhoDaApi } from './atalhosDaApi';
 import { apagarToken, guardarToken, lerToken } from './cofre';
 import { buscarConta, entrar, type Conta } from './conta';
 import { lerCopia } from './copiaLocal';
+import { marcarLimpeza } from './limpezaDosSites';
 
 export type Sessao = { token: string; conta: Conta };
 
@@ -39,5 +40,7 @@ export async function restaurarSessao(): Promise<Sessao | null> {
 
 export async function encerrarSessao() {
   await apagarToken();
+  const doColaborador = await lerCopia<AtalhoDaApi[]>(CHAVE_COLABORADOR);
+  await marcarLimpeza((doColaborador ?? []).map((atalho) => atalho.endereco));
   await AsyncStorage.multiRemove([CHAVE_CONTA, CHAVE_COLABORADOR]);
 }

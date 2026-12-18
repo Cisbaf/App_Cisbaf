@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, BackHandler, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, BackHandler, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { WebView } from 'react-native-webview';
 
 import { cores } from '@/tema';
@@ -22,6 +22,9 @@ export function Site({ endereco }: { endereco: string }) {
     <WebView
       ref={pagina}
       source={{ uri: endereco }}
+      // No iPhone não há como apagar depois, então o login do site não é guardado.
+      // No Android NÃO ligar: lá o incognito apaga todos os cookies a cada abertura.
+      incognito={Platform.OS === 'ios'}
       onNavigationStateChange={(navegacao) => setPodeVoltar(navegacao.canGoBack)}
       // Sem isto, no Android um link "abrir em nova aba" sai do app.
       setSupportMultipleWindows={false}

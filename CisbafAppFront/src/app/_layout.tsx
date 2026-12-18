@@ -1,6 +1,7 @@
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 
+import { LimpezaDosSites } from '@/componentes/LimpezaDosSites';
 import { ProvedorDeSessao } from '@/ganchos/useSessao';
 import { cores } from '@/tema';
 
@@ -22,6 +23,7 @@ export default function Moldura() {
         <Stack.Screen name="conta" options={{ title: 'Minha conta' }} />
         <Stack.Screen name="site" options={{ title: '' }} />
       </Stack>
+      <LimpezaDosSites />
     </ProvedorDeSessao>
   );
 }
