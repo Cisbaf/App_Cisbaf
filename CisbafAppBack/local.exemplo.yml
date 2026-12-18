@@ -11,6 +11,14 @@ JWT_SECRET: ""
 ADMIN_CPF: ""
 ADMIN_SENHA: ""
 
+# Base do RH (SQL Server), lida uma vez por semana. Sem a url, a conferência de matrícula fica desligada.
+# Peça um usuário só de leitura. Exemplo de url: jdbc:sqlserver://ENDERECO:PORTA;encrypt=true;trustServerCertificate=true
+app.rh.url: ""
+# Bases onde está a tabela FUNCIONARIO, separadas por vírgula
+app.rh.bases: "BASE1,BASE2"
+app.rh.usuario: ""
+app.rh.senha: ""
+
 # Botões que só o colaborador vê, carregados na primeira subida
 app:
   atalhos:

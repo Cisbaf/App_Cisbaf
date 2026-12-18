@@ -6,6 +6,7 @@ import com.cisbafappback.dto.CadastroRequest;
 import com.cisbafappback.dto.SetorResponse;
 import com.cisbafappback.erro.CampoInvalidoException;
 import com.cisbafappback.repository.ColaboradorRepository;
+import com.cisbafappback.repository.MatriculaAtivaRepository;
 import com.cisbafappback.repository.SetorRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -23,6 +24,7 @@ public class CadastroService {
 
     private final ColaboradorRepository colaboradores;
     private final SetorRepository setores;
+    private final MatriculaAtivaRepository matriculasAtivas;
     private final PasswordEncoder senhas;
 
     public List<SetorResponse> listarSetores() {
@@ -45,6 +47,11 @@ public class CadastroService {
         Setor setor = setores.findById(pedido.setorId())
                 .orElseThrow(() -> new CampoInvalidoException(HttpStatus.BAD_REQUEST, "setorId", "Setor não encontrado"));
 
+        // Com a cópia ainda vazia (RH nunca lido) o cadastro segue sem conferir
+        if (matriculasAtivas.count() > 0 && !matriculasAtivas.existsById(matricula)) {
+            throw new CampoInvalidoException(HttpStatus.BAD_REQUEST, "matricula",
+                    "Matrícula não encontrada. Fale com o RH");
+        }
         if (colaboradores.existsByCpf(cpf)) {
             throw new CampoInvalidoException(HttpStatus.CONFLICT, "cpf", "CPF já cadastrado");
         }
